@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de Control - Préstamos</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <style>
+        body { 
+            background-color: #f4f7f6; 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+        }
+        /* Navbar con el azul original */
+        .navbar { 
+            background-color: #1a237e; 
+            padding: 15px 0;
+        }
+        /* Tarjetas mejoradas */
+        .card-menu {
+            border: none;
+            border-radius: 20px;
+            background: white;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            text-decoration: none;
+            color: #333;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            height: 100%;
+        }
+        .card-menu:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 15px 30px rgba(26, 35, 126, 0.15);
+            background-color: #ffffff;
+        }
+        /* Iconos circulares */
+        .icon-circle {
+            width: 80px;
+            height: 80px;
+            background-color: #e8eaf6;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            transition: 0.3s;
+        }
+        .card-menu:hover .icon-circle {
+            background-color: #1a237e;
+        }
+        .card-menu:hover .icon-box {
+            color: white;
+        }
+        .icon-box {
+            font-size: 40px;
+            color: #1a237e;
+        }
+        .card-title {
+            color: #1a237e;
+            font-weight: 700;
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar navbar-dark shadow-sm mb-5">
+    <div class="container">
+        <a class="navbar-brand fw-bold d-flex align-items-center" href="#">
+            <span class="material-icons me-2">account_balance</span>
+            SISTEMA FINANCIERO
+        </a>
+        <div class="d-flex align-items-center">
+            <span class="navbar-text text-white me-3 d-none d-md-inline">
+                Bienvenido, <strong>{{ user.username|default:"Usuario" }}</strong>
+            </span>
+            <a href="{% url 'login' %}" class="btn btn-outline-light btn-sm px-3 rounded-pill">Salir</a>
+        </div>
+    </div>
+</nav>
+
+<div class="container">
+    <div class="row g-4">
+        <div class="col-md-6">
+            <a href="{% url 'ver_prestamos' %}" class="card card-menu p-5">
+                <div class="icon-circle">
+                    <span class="material-icons icon-box">search</span>
+                </div>
+                <h3 class="card-title">Consultar Préstamos</h3>
+                <p class="text-muted text-center">Busca clientes y revisa el historial detallado de sus créditos activos.</p>
+            </a>
+        </div>
+
+        <div class="col-md-6">
+            <a href="{% url 'modificar_prestamo_api' %}" class="card card-menu p-5">
+                <div class="icon-circle">
+                    <span class="material-icons icon-box">edit_note</span>
+                </div>
+                <h3 class="card-title">Actualizar Estados</h3>
+                <p class="text-muted text-center">Modifica el estado de los pagos de forma rápida a través del ID del préstamo.</p>
+            </a>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
