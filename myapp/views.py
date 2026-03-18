@@ -7,14 +7,19 @@ import json
     
 def ingreso(request):
     if request.method == "POST":
-        usuario = request.POST["username"]
-        contraseña = request.POST["password"]
+        usuario = request.POST.get("username")
+        contraseña = request.POST.get("password")
 
         user = authenticate(request, username=usuario, password=contraseña)
 
         if user is not None:
             login(request, user)
-            return redirect("inicio")  # a donde entrará después
+            
+            if user.is_staff:
+                return redirect("inicio") 
+            else:
+                # CAMBIA ESTO: Usa la URL directa entre comillas
+                return redirect('/usuario/prestamos/') 
         else:
             return render(request, "login.html", {"error": "Usuario o contraseña incorrectos"})
 
@@ -67,4 +72,8 @@ def modificar_estado_api(request):
         
         return render(request, "modificar_prestamo.html", contexto)
 def menu(request):
-    return render(request,"menu.html")
+    if not request.user.is_staff:
+        # CAMBIO: Ahora la mandamos al menú intermedio, no a la tabla
+        return redirect('menu_usuario') 
+    
+    return render(request, "menu.html")
