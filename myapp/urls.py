@@ -9,7 +9,7 @@ urlpatterns = [
     
     # --- PANEL DEL ADMINISTRADOR (ALEXIS) ---
     path("menu/", views.menu, name="inicio"),
-    path("admin/ver_prestamos/", views.ver_prestamos, name="ver_prestamos"),
+    path("administrador/ver_prestamos/", views.ver_prestamos, name="ver_prestamos"),
     path("api/modificar-prestamo/", views.modificar_estado_api, name="modificar_prestamo_api"),
 
     # --- PANEL DEL CLIENTE (LUCÍA) ---
